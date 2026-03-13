@@ -1,4 +1,7 @@
 Flask
-pandas
+flask-login
+flask_sqlalchemy
+mysql-connector-python
 gunicorn
-mysql-connector-python 
+transformers
+pandas

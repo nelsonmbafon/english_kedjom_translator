@@ -489,6 +489,30 @@ def about_page():
 def support_page():
     return render_template("support.html")
 
+import os
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+
+# Secret key for sessions/login (optional but recommended)
+app.config['SECRET_KEY'] = os.environ.get("SECRET_KEY", "devsecret")
+
+# Database URL from Render environment variable
+# Format: mysql+mysqlconnector://user:password@host:3306/dbname
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("DATABASE_URL")
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+
+# Example route
+@app.route('/')
+def home():
+    return "Kedjom Translator is live!"
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
 # ==============================
 # RUN SERVER
 # ==============================
