@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modern Chat</title>
+
+<style>
+
+/* GLOBAL */
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+height:100vh;
+display:flex;
+flex-direction:column;
+background:#0b141a;
+color:white;
+}
+
+/* HEADER */
+
+.chat-header{
+display:flex;
+align-items:center;
+padding:15px;
+background:#075E54;
+box-shadow:0 2px 6px rgba(0,0,0,0.4);
+}
+
+.avatar{
+width:40px;
+height:40px;
+border-radius:50%;
+background:#25D366;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-right:10px;
+font-weight:bold;
+}
+
+.header-info{
+flex:1;
+}
+
+.header-info h3{
+margin:0;
+font-size:16px;
+}
+
+.header-info span{
+font-size:12px;
+opacity:0.8;
+}
+
+.menu{
+font-size:20px;
+cursor:pointer;
+}
+
+/* CHAT AREA */
+
+.chat-container{
+flex:1;
+overflow-y:auto;
+padding:20px;
+display:flex;
+flex-direction:column;
+gap:12px;
+background:#0b141a;
+}
+
+/* MESSAGE */
+
+.message{
+display:flex;
+align-items:flex-end;
+gap:8px;
+animation:fade 0.3s ease;
+}
+
+.message.right{
+flex-direction:row-reverse;
+}
+
+.bubble{
+max-width:65%;
+padding:12px 16px;
+border-radius:10px;
+font-size:14px;
+position:relative;
+word-wrap:break-word;
+}
+
+.left .bubble{
+background:#202c33;
+}
+
+.right .bubble{
+background:#005c4b;
+}
+
+.timestamp{
+font-size:10px;
+opacity:0.7;
+margin-top:5px;
+text-align:right;
+}
+
+/* FOOTER */
+
+.footer{
+display:flex;
+align-items:center;
+padding:10px;
+background:#202c33;
+gap:10px;
+}
+
+.footer input{
+flex:1;
+padding:10px 15px;
+border-radius:20px;
+border:none;
+background:#2a3942;
+color:white;
+font-size:14px;
+}
+
+.footer input:focus{
+outline:none;
+}
+
+/* BUTTONS */
+
+button{
+border:none;
+cursor:pointer;
+}
+
+.send-btn{
+background:#25D366;
+color:white;
+width:42px;
+height:42px;
+border-radius:50%;
+font-size:16px;
+}
+
+.attach-btn{
+background:#128C7E;
+color:white;
+width:42px;
+height:42px;
+border-radius:50%;
+}
+
+.record-btn{
+background:#3fb3a9;
+color:white;
+width:42px;
+height:42px;
+border-radius:50%;
+}
+
+.recording{
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* AUDIO WAVE */
+
+canvas{
+width:80px;
+height:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.bubble{
+max-width:80%;
+}
+
+.footer input{
+font-size:13px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="chat-header">
+
+<div class="avatar">K</div>
+
+<div class="header-info">
+<h3>Kedjom Learning Chat</h3>
+<span>Online</span>
+</div>
+
+<div class="menu">⋮</div>
+
+</div>
+
+<!-- CHAT AREA -->
+
+<div class="chat-container" id="chat"></div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<input type="text" id="messageInput" placeholder="Type a message...">
+
+<input type="file" id="fileInput" hidden>
+
+<button class="attach-btn" id="attachBtn">+</button>
+
+<button class="send-btn" id="sendBtn">➤</button>
+
+<button class="record-btn" id="recordBtn">🎤</button>
+
+<canvas id="waveform"></canvas>
+
+</div>
+
+<script>
+
+/* ELEMENTS */
+
+const chat=document.getElementById("chat")
+const input=document.getElementById("messageInput")
+const sendBtn=document.getElementById("sendBtn")
+const attachBtn=document.getElementById("attachBtn")
+const fileInput=document.getElementById("fileInput")
+const recordBtn=document.getElementById("recordBtn")
+const canvas=document.getElementById("waveform")
+const ctx=canvas.getContext("2d")
+
+let mediaRecorder
+let audioChunks=[]
+let stream
+let analyser
+let dataArray
+let animationId
+
+/* ADD MESSAGE */
+
+function addMessage(content,type="right",isFile=false){
+
+const message=document.createElement("div")
+message.className="message "+type
+
+const avatar=document.createElement("div")
+avatar.className="avatar"
+avatar.innerText=type==="right"?"U":"K"
+
+const bubble=document.createElement("div")
+bubble.className="bubble"
+
+if(isFile){
+
+const link=document.createElement("a")
+link.href=URL.createObjectURL(content)
+link.textContent=content.name
+link.target="_blank"
+link.style.color="white"
+bubble.appendChild(link)
+
+}
+
+else if(content instanceof HTMLAudioElement){
+
+bubble.appendChild(content)
+
+}
+
+else{
+
+bubble.textContent=content
+
+}
+
+const time=document.createElement("div")
+time.className="timestamp"
+
+const now=new Date()
+time.textContent=now.getHours().toString().padStart(2,"0")+":"+now.getMinutes().toString().padStart(2,"0")
+
+bubble.appendChild(time)
+
+message.appendChild(avatar)
+message.appendChild(bubble)
+
+chat.appendChild(message)
+
+chat.scrollTop=chat.scrollHeight
+
+}
+
+/* SEND TEXT */
+
+sendBtn.onclick=()=>{
+
+const text=input.value.trim()
+
+if(text){
+
+addMessage(text,"right")
+
+input.value=""
+
+}
+
+}
+
+input.addEventListener("keydown",e=>{
+
+if(e.key==="Enter")sendBtn.click()
+
+})
+
+/* FILE UPLOAD */
+
+attachBtn.onclick=()=>fileInput.click()
+
+fileInput.onchange=()=>{
+
+const file=fileInput.files[0]
+
+if(file)addMessage(file,"right",true)
+
+fileInput.value=""
+
+}
+
+/* RECORDING */
+
+async function startRecording(){
+
+stream=await navigator.mediaDevices.getUserMedia({audio:true})
+
+mediaRecorder=new MediaRecorder(stream)
+
+audioChunks=[]
+
+mediaRecorder.ondataavailable=e=>audioChunks.push(e.data)
+
+mediaRecorder.onstop=()=>{
+
+const blob=new Blob(audioChunks)
+
+const url=URL.createObjectURL(blob)
+
+const audio=document.createElement("audio")
+
+audio.controls=true
+
+audio.src=url
+
+addMessage(audio,"right")
+
+}
+
+mediaRecorder.start()
+
+startWave()
+
+}
+
+function stopRecording(){
+
+if(mediaRecorder&&mediaRecorder.state!=="inactive"){
+
+mediaRecorder.stop()
+
+stopWave()
+
+}
+
+}
+
+/* WAVEFORM */
+
+function startWave(){
+
+const audioCtx=new(window.AudioContext||window.webkitAudioContext)()
+
+const source=audioCtx.createMediaStreamSource(stream)
+
+analyser=audioCtx.createAnalyser()
+
+source.connect(analyser)
+
+analyser.fftSize=256
+
+const bufferLength=analyser.frequencyBinCount
+
+dataArray=new Uint8Array(bufferLength)
+
+function draw(){
+
+animationId=requestAnimationFrame(draw)
+
+analyser.getByteTimeDomainData(dataArray)
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+ctx.lineWidth=2
+
+ctx.strokeStyle="white"
+
+ctx.beginPath()
+
+let sliceWidth=canvas.width/bufferLength
+
+let x=0
+
+for(let i=0;i<bufferLength;i++){
+
+let v=dataArray[i]/128.0
+
+let y=v*canvas.height/2
+
+if(i===0)ctx.moveTo(x,y)
+
+else ctx.lineTo(x,y)
+
+x+=sliceWidth
+
+}
+
+ctx.lineTo(canvas.width,canvas.height/2)
+
+ctx.stroke()
+
+}
+
+draw()
+
+}
+
+function stopWave(){
+
+cancelAnimationFrame(animationId)
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+if(stream)stream.getTracks().forEach(t=>t.stop())
+
+}
+
+/* RECORD BUTTON */
+
+recordBtn.addEventListener("mousedown",async()=>{
+
+recordBtn.classList.add("recording")
+
+await startRecording()
+
+})
+
+recordBtn.addEventListener("mouseup",()=>{
+
+recordBtn.classList.remove("recording")
+
+stopRecording()
+
+})
+
+recordBtn.addEventListener("mouseleave",()=>{
+
+if(recordBtn.classList.contains("recording")){
+
+recordBtn.classList.remove("recording")
+
+stopRecording()
+
+}
+
+})
+
+/* WELCOME */
+
+setTimeout(()=>{
+
+addMessage("Welcome to Kedjom Learning Chat!","left")
+
+},1000)
+
+</script>
+
+</body>
+</html>

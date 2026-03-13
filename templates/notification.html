@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 style="color:#2c3e50;">System Notifications</h2>
+
+<div style="max-width:700px; margin-top:20px;">
+
+```
+{% if notifications %}
+
+    {% for note in notifications %}
+
+    <div style="
+        background:white;
+        padding:15px;
+        border-radius:6px;
+        margin-bottom:15px;
+        border-left:6px solid #27ae60;
+        box-shadow:0px 2px 5px rgba(0,0,0,0.1);
+    ">
+
+        <h4 style="margin:0; color:#34495e;">
+            {{ note.title }}
+        </h4>
+
+        <p style="margin-top:8px; color:#555;">
+            {{ note.message }}
+        </p>
+
+        <small style="color:gray;">
+            {{ note.date }}
+        </small>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div style="
+        background:white;
+        padding:20px;
+        border-radius:6px;
+        text-align:center;
+        color:gray;
+    ">
+        No notifications available.
+    </div>
+
+{% endif %}
+```
+
+</div>
+
+{% endblock %}

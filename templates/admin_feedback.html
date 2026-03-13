@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 style="color:#2c3e50;">Admin Feedback Management</h2>
+
+<table style="width:100%; border-collapse:collapse; background:white; border-radius:5px; overflow:hidden;">
+    <tr style="background:#4a90e2; color:white;">
+        <th style="padding:10px;">User</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Admin Reply</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>John</td>
+        <td>john@example.com</td>
+        <td>Great system!</td>
+        <td></td>
+        <td>Pending</td>
+        <td><button style="padding:5px 10px; background:#27ae60; color:white; border:none; border-radius:3px;">Reply</button></td>
+    </tr>
+</table>
+
+{% endblock %}

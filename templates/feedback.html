@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 style="color:#2c3e50; text-align:center;">Send Feedback / Review</h2>
+
+<form action="/send_feedback" method="POST" style="background:white; padding:20px; border-radius:5px; max-width:500px; box-shadow:0px 2px 5px rgba(0,0,0,0.1); margin:20px auto; justify-content:center; display:flex; flex-direction:column;">
+
+    <label>Email</label><br>
+    <input type="email" name="email" required style="width:100%; padding:10px; margin-top:5px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc;"><br>
+
+    <label>Message</label><br>
+    <textarea name="message" required style="width:100%; padding:10px; margin-top:5px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc;" rows="6"></textarea><br>
+
+    <button type="submit" style="padding:12px 25px; background:#27ae60; color:white; border:none; border-radius:5px;">Send Feedback</button>
+
+</form>
+
+
+<!-- FOOTER -->
+<footer style="background: #111; color: #fff; padding: 40px 20px; text-align: center; font-family: Arial, sans-serif;">
+
+    <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;">
+
+        <!-- About Us -->
+        <div style="flex: 1; min-width: 250px;">
+            <h3 style="margin-bottom: 10px;">About Us</h3>
+            <p style="font-size: 14px; line-height: 1.6;">
+                Welcome to the new world of language technology, a site that focuses on English to Kedjom learning and engages in technology and research // mba-fon //Tech
+            </p>
+
+            <div style="margin-top: 15px;">
+
+                <a href="https://facebook.com/MbafonNelsonMoh" target="_blank"
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a href="https://twitter.com/yourusername" target="_blank"
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-twitter"></i>
+                </a>
+
+                <a href="https://linkedin.com/in/yourusername" target="_blank"
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-linkedin-in"></i>
+                </a>
+
+                <a href="https://instagram.com/yourusername" target="_blank"
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="https://wa.me/237677543244" target="_blank"
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a href="https://t.me/yourusername" target="_blank"
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-telegram"></i>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Quick Links -->
+        <div style="flex: 1; min-width: 150px;">
+            <h3 style="margin-bottom: 10px;">Quick Links</h3>
+            <ul style="list-style: none; padding: 0; font-size: 14px;">
+
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Home</a></li>
+
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Services</a></li>
+
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">About Us</a></li>
+
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Contact Us</a></li>
+
+            </ul>
+        </div>
+
+
+        <!-- Services -->
+        <div style="flex: 1; min-width: 150px;">
+            <h3 style="margin-bottom: 10px;">Services</h3>
+
+            <ul style="list-style: none; padding: 0; font-size: 14px;">
+
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Web Design</a></li>
+
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Application Development</a></li>
+
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">UI/UX Design</a></li>
+
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Network & Security</a></li>
+
+            </ul>
+        </div>
+
+
+        <!-- Newsletter -->
+        <div style="flex: 1; min-width: 250px;">
+
+            <h3 style="margin-bottom: 10px;">Newsletter</h3>
+
+            <p style="font-size: 14px;">Subscribe to our newsletter to receive latest updates and offers</p>
+
+            <form style="display: flex; margin-top: 10px;">
+
+                <input type="email" placeholder="Enter your email" required
+                       style="flex: 1; padding: 8px; border-radius: 4px 0 0 4px; border: none;">
+
+                <button type="submit"
+                        style="padding: 8px 12px; background: #4a90e2; border: none; border-radius: 0 4px 4px 0; cursor: pointer; transition: transform 0.3s, background 0.3s;">
+                        <i class="fas fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <hr style="margin: 20px 0; border: 0; height: 1px; background: #555;">
+
+
+    <!-- Contact & Legal -->
+    <div style="font-size: 13px; line-height: 1.6;">
+
+        <p>
+            <a href="/terms" style="color: #fff; text-decoration: none; transition: color 0.3s;">Terms & Conditions</a> |
+            <a href="/privacy" style="color: #fff; text-decoration: none; transition: color 0.3s;">Privacy Policy</a>
+        </p>
+
+        <p>
+            Email:
+            <a href="mailto:mbafonnelson@gmail.com" style="color: #fff; transition: color 0.3s;">
+            mbafonnelson@gmail.com
+            </a>
+        </p>
+
+        <p>
+            Phone:
+            <a href="tel:+237677543244" style="color: #fff; transition: color 0.3s;">+237677543244</a> /
+            <a href="tel:+237651556872" style="color: #fff; transition: color 0.3s;">+237651556872</a>
+        </p>
+
+        <p>&copy; 2026 Mbafon. All Rights Reserved</p>
+
+    </div>
+
+</footer>
+
+{% endblock %}

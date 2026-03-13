@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kedjom Translator</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" 
+          integrity="sha512-papd1aTb/h7F4k+FJGxHkW6x7X+4lE/7kYwG5lEjB3+Z6mcF9x+T2pD4Zt1jF0z1m+yXxKPxIsmYv1uDj8eVxA==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+<style>
+/* BASE RESET */
+* {
+     margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+body { 
+    background: #0b1a2b; 
+    color: #fff; 
+    overflow-x: hidden; 
+    position: relative; 
+}
+
+/* STAR ANIMATION BACKGROUND */
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: drift linear infinite;
+}
+@keyframes drift {
+    from { transform: translateY(0) translateX(0); opacity: 0.5; }
+    to { transform: translateY(-1200px) translateX(400px); opacity: 0; }
+}
+
+/* TOP USER BAR */
+.top-bar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    background: linear-gradient(90deg,#4a90e2,#50e3c2);
+    padding: 10px 20px; 
+    font-size: 14px; 
+    position: fixed; 
+    width: 100%; 
+    top: 0; 
+    z-index: 1000; 
+    color: #fff;
+}
+.top-bar .logout {
+     cursor: pointer; 
+    font-weight: bold; 
+    transition: 0.3s; 
+}
+.top-bar .logout:hover {
+     color: #ffd700; 
+    }
+
+/* NAVBAR */
+.navbar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    background: linear-gradient(90deg,#6a11cb,#2575fc);
+    padding: 10px 20px; 
+    margin-top: 40px; 
+    position: sticky; 
+    top: 40px; 
+    z-index: 900;
+    border-radius: 0 0 10px 10px; 
+    color: #fff;
+}
+.navbar .left-nav {
+     display: flex; 
+     align-items: center; 
+     gap: 10px; 
+}
+.navbar .logo {
+     font-weight: bold; 
+     font-size: 20px; 
+}
+.navbar .menu-icon { 
+    display: block; 
+    cursor: pointer; 
+    font-size: 28px; 
+    color: #fff; 
+    user-select: none; 
+}
+.nav-links { 
+    list-style: none; 
+    display: flex; 
+    gap: 20px; 
+}
+.nav-links li a { text-decoration: none; 
+    color: #fff; 
+    font-weight: 500; 
+    transition: 0.3s; 
+}
+.nav-links li a:hover { color: #ffd700; 
+}
+
+.menu-btn{
+font-size:26px;
+cursor:pointer;
+position:fixed;
+top:15px;
+left:20px;
+z-index:1100;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+position:fixed;
+left:-270px;
+top:0;
+width:250px;
+height:100%;
+background:#2c2f33;
+padding:20px;
+color:white;
+transition:0.35s ease;
+z-index:1200;
+overflow-y:auto;
+}
+
+/* WHEN OPEN */
+
+.sidebar.active{
+left:0;
+}
+
+/* CLOSE BUTTON */
+
+.close-btn{
+text-align:right;
+font-size:18px;
+cursor:pointer;
+}
+
+/* TITLES */
+
+.menu-title{
+font-size:12px;
+color:#b9bbbe;
+margin-top:20px;
+margin-bottom:8px;
+}
+
+/* LINKS */
+
+.sidebar a{
+display:block;
+text-decoration:none;
+color:white;
+padding:8px;
+border-radius:6px;
+margin-bottom:4px;
+transition:0.2s;
+}
+
+.sidebar a:hover{
+background:#40444b;
+transform:translateX(5px);
+}
+
+/* OVERLAY */
+
+#overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(3px);
+opacity:0;
+visibility:hidden;
+transition:0.3s;
+z-index:1100;
+}
+
+#overlay.active{
+opacity:1;
+visibility:visible;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 800px; 
+    margin: 150px auto 50px; 
+    padding: 25px;
+    background: rgba(255,255,255,0.05); 
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25); 
+    transition: all 0.3s ease-in-out;
+    backdrop-filter: blur(8px);
+}
+.container h1 { 
+    margin-bottom: 25px; 
+    text-align: center; 
+    font-size: 28px; 
+}
+
+/* TEXTAREA & BUTTON */
+textarea {
+    width: 100%; 
+    padding: 15px; 
+    border-radius: 10px; 
+    border: 1px solid #ccc;
+    resize: vertical; 
+    min-height: 120px; 
+    font-size: 16px; 
+    transition: 0.3s;
+    background: rgba(255,255,255,0.1); 
+    color: #fff;
+}
+textarea::placeholder { color: #ddd; 
+}
+textarea:focus { border-color: #6a11cb; 
+    box-shadow: 0 0 12px rgba(106,17,203,0.5); 
+    outline: none; }
+button {
+    margin-top: 15px; 
+    padding: 12px 25px; 
+    border-radius: 10px; 
+    border: none;
+    background: linear-gradient(90deg,#6a11cb,#2575fc); 
+    color: #fff; 
+    font-size: 16px; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    font-weight: bold;
+}
+button:hover { background: linear-gradient(90deg,#2575fc,#6a11cb); 
+    transform: scale(1.05); 
+}
+
+/* KEDJOM OUTPUT BOX */
+.kedjom-box {
+    margin-top: 20px; 
+    transition: all 0.3s ease-in-out; 
+    animation: flash 0.5s ease-in-out;
+}
+.kedjom-box p {
+    width: 100%; 
+    padding: 15px; 
+    border-radius: 10px; 
+    border: 1px solid #ccc;
+    background: rgba(255,255,255,0.1); 
+    min-height: 120px; 
+    font-size: 16px; 
+    line-height: 1.5;
+    white-space: pre-wrap; 
+    transition: 0.3s; 
+    color: #fff;
+}
+.kedjom-box button {
+    margin-top: 10px; 
+    padding: 10px 20px; 
+    border: none; 
+    border-radius: 10px;
+    background: linear-gradient(90deg,#2575fc,#6a11cb); 
+    color: #fff; 
+    cursor: pointer;
+    transition: 0.3s; 
+    font-weight: bold;
+}
+.kedjom-box button:hover { background: linear-gradient(90deg,#6a11cb,#2575fc); 
+    transform: scale(1.05); 
+}
+
+/* FLASH ANIMATION */
+@keyframes flash {
+    0% { transform: scale(0.98); opacity: 0.6; }
+    50% { transform: scale(1.02); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ABOUT & HISTORY SECTIONS */
+.section {
+    background: rgba(255,255,255,0.05);
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 800px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    backdrop-filter: blur(8px);
+}
+.section h2 { 
+    color: #ffd700; 
+    margin-bottom: 15px; 
+    text-align: center; }
+.section p { line-height: 1.6; 
+    color: #fff; 
+}
+
+/* FOOTER */
+footer {
+    background: linear-gradient(135deg, #dee1ecb4, #cf9ddf, #ffffff);
+background-size: 300% 300%;
+animation: gradientMove 10s ease infinite;
+text-align: center;
+color: white;
+    padding: 20px; 
+    font-size: 14px; 
+    color: #fff; 
+    border-radius: 10px 10px 0 0; 
+    margin-top: 50px;
+}
+footer p { margin: 5px 0; }
+
+/* RESPONSIVE */
+@media(max-width:768px){ .nav-links { display: none; } }
+
+#historyPanel{
+margin-top:40px;
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+}
+
+.history-buttons button{
+padding:10px 18px;
+border:none;
+background:#2c7be5;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.history-buttons button:hover{
+    background:#1a5ec8;
+}
+
+table{
+border-collapse:collapse;
+background:white;
+color:black;
+}
+
+th{
+background:#0f172a;
+color:white;
+padding:10px;
+}
+
+td{
+padding:8px;
+}
+
+button{
+padding:6px 12px;
+margin:3px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1f2937; /* dark grey */
+    padding: 10px 40px;
+}
+
+/* LEFT LINKS */
+.nav-left a{
+    margin-right: 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+}
+
+/* CENTER LOGO */
+.nav-logo{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-logo img{
+    height: 40px;
+}
+
+/* RIGHT SIDE */
+.nav-right{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* LOGOUT BUTTON */
+.logout{
+    cursor: pointer;
+    padding: 5px 15px;
+    background: #e11d48;
+    border-radius: 5px;
+    color: white;
+}
+
+/* Container letters animation */
+.letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateX(50px); /* start from right */
+    animation: slideIn 0.5s forwards;
+}
+
+@keyframes slideIn {
+    0% { opacity: 0; transform: translateX(50px); }
+    50% { opacity: 1; transform: translateX(-10px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+<!-- OPTIONAL CSS -->
+<style>
+.sidebar a:hover {
+    color:#00d4ff !important;
+}
+
+
+
+</style>
+</head>
+<body>
+
+<!-- STAR BACKGROUND -->
+<div id="stars"></div>
+
+<!-- TOP USER BAR -->
+<div class="top-bar" style="
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: #4b5158;
+    color: white;" >
+
+
+    <!-- Left Side: Could add buttons or logo -->
+    <div class="left-side" style="display: flex; gap: 20px;">
+        <!-- Example: Home button or history can go here -->
+    </div>
+
+    <!-- Right Side: Logout + Profile -->
+    <div class="right-side" style="display: flex; align-items: center; gap: 20px;">
+        <div class="logout" style="
+            cursor: pointer;
+            padding: 5px 15px;
+            background: #e11d48;
+            border-radius: 5px;
+            transition: 0.3s;
+        " 
+        onclick="logoutUser()">Logout</div>
+
+        <!-- Profile Picture + Upload -->
+        <label for="profile-upload" style="
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            gap: 10px;
+        ">
+            <div class="top-bar" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #1f2937; color: white;">
+    <div class="left-side" style="display: flex; gap: 20px;">
+        <!-- optional buttons/logo -->
+    </div>
+
+
+        <!-- Profile Picture -->
+        <label for="profile-upload" style="display: flex; align-items: center; cursor: pointer; gap: 10px;">
+            <img id="profile-pic" src="{{ user_profile_image }}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd700;">
+            
+            <span>👤 {{ session['username'] }}</span>
+        </label>
+        <input type="file" id="profile-upload" accept="image/*" style="display: none;" />
+    </div>
+</div>
+        </label>
+        <input type="file" id="profile-upload" accept="image/*" style="display: none;" />
+    </div>
+</div>
+
+ <!-- CENTER LOGO -->
+    <div class="nav-logo">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+    </div>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+    <div class="left-nav">
+        <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+        <div class="logo">Kedjom Translator</div>
+    </div>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('login') }}">Login</a></li>
+        <li><a href="{{ url_for('register') }}">Register</a></li>
+        
+    </ul>
+
+
+
+
+
+<ul style="list-style:none; padding-left:30px; margin:0;">
+    
+    <li style="display:inline; margin-right:10px;">
+        <a href="/chat" style="text-decoration:none; color:white; font-weight:bold;">Chat</a>
+    </li>
+
+    <li style="display:inline; margin-right:10px;">
+        <a href="/feedback" style="text-decoration:none; color:white; font-weight:bold;">Feedback</a>
+    </li>
+
+    <li style="display:inline;">
+        <a href="/notifications" style="text-decoration:none; color:white; font-weight:bold;">Notifications</a>
+    </li>
+
+</ul>
+
+</nav>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+
+<div class="close-btn" onclick="toggleSidebar()">✖</div>
+
+<h2 class="logo">info</h2>
+
+<p class="menu-title">MAIN</p>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/translate">🌍 Translate</a>
+<a href="/dictionary">📚 Dictionary</a>
+<a href="/learn">🧠 Learn Kedjom</a>
+<a href="/chat">💬 Community Chat</a>
+
+<p class="menu-title">ACCOUNT</p>
+
+<a href="/profile">👤 Profile</a>
+<a href="/notifications">🔔 Notifications</a>
+<a href="/settings">⚙ Settings</a>
+
+{% if session.get('role') == 'admin' %}
+
+<p class="menu-title">ADMIN PANEL</p>
+
+<a href="/admin">🛠 Admin Dashboard</a>
+<a href="/admin/users">👥 Manage Users</a>
+<a href="/admin/add_sentence">➕ Add Translation</a>
+<a href="/admin/sentences">📖 Manage Translations</a>
+<a href="/admin/upload_csv">📂 Upload Dataset</a>
+<a href="/admin/feedback">📨 Feedback</a>
+<a href="/admin/broadcast">📢 Broadcast</a>
+
+{% endif %}
+
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<!-- BLUR OVERLAY -->
+<div id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- MAIN CONTENT -->
+
+
+
+    {% if users %}
+    <h1>Manage Users</h1>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+            <td>
+                <!-- Inline Edit Form -->
+                <form action="{{ url_for('edit_user_inline', user_id=user.id) }}" method="POST" style="display:inline;">
+                    <input type="text" name="username" value="{{ user.username }}" required>
+                    <input type="email" name="email" value="{{ user.email }}" required>
+                    <select name="role" required>
+                        <option value="user" {% if user.role=='user' %}selected{% endif %}>User</option>
+                        <option value="admin" {% if user.role=='admin' %}selected{% endif %}>Admin</option>
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+
+                <!-- Delete button -->
+                <form action="{{ url_for('delete_user', user_id=user.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+                </form>
+
+                <!-- Make Admin button -->
+                {% if user.role != 'admin' %}
+                <form action="{{ url_for('make_admin', user_id=user.id) }}" method="POST" style="display:inline;">
+                    <button type="submit">Make Admin</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+
+
+
+
+<!-- TRANSLATOR SECTION -->
+<div class="container" id="translator">
+    <h1>English To Kedjom Translation System</h1>
+    <form action="/" method="POST">
+        <textarea name="english_text" id="english_text" placeholder="Enter English sentence..."></textarea>
+        <button type="submit">Translate</button>
+    </form>
+
+    {% if translation %}
+    <div class="kedjom-box">
+        <h3>Kedjom Translation:</h3>
+        <p id="kedjomText">{{ translation }}</p>
+        <button onclick="downloadKedjom()">Download Kedjom</button>
+    </div>
+    {% endif %}
+</div>
+
+
+<div style="text-align:center; margin-top:20px;">
+
+    <button onclick="toggleHistory()" 
+    style="padding:10px 18px; margin-right:10px; border:none; border-radius:6px; 
+    background:#1f3c88; color:white; cursor:pointer; font-weight:bold;">
+        History
+    </button>
+
+    <a href="/export_history">
+        <button 
+        style="padding:10px 18px; border:none; border-radius:6px; 
+        background:#2a5298; color:white; cursor:pointer; font-weight:bold;">
+            Download
+        </button>
+    </a>
+
+</div>
+
+<div id="history-section" style="display:none; margin-top:20px;">
+    <h3>Translation History</h3>
+
+    {% if history %}
+        <table border="1">
+            <tr>
+                <th>English</th>
+                <th>Kedjom</th>
+                <th>Date</th>
+            </tr>
+
+            {% for h in history %}
+            <tr>
+                <td>{{ h.english }}</td>
+                <td>{{ h.kedjom }}</td>
+                <td>{{ h.created_at }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    {% else %}
+        <p>No history yet.</p>
+    {% endif %}
+</div>
+
+<!-- ABOUT US SECTION -->
+<div class="section" id="about-us" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; padding:40px; background:#f5f5f5; border-radius:15px; max-width:900px; margin:50px auto; box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+    <div style="flex:1 1 200px; text-align:center; margin:20px;">
+        <img src="static/image/nello.jpg" alt="nello" style="width:180px; height:180px; border-radius:50%; object-fit:cover; border:3px solid #1e293b; transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease; opacity:0; transform:translateX(-50px); cursor:pointer;" class="about-photo" onmouseover="this.style.transform='scale(1.2)'; this.style.boxShadow='0 15px 25px rgba(0,0,0,0.3)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+    </div>
+    <div style="flex:2 1 400px; padding:0 20px; text-align:left;">
+        <h2 style="font-size:2em; margin-bottom:20px; opacity:0; transform:translateY(30px); transition: all 0.6s ease-in-out;" class="about-title">About Us</h2>
+        <p style="font-size:1.1em; line-height:1.6; color:#1e293b; opacity:0; transform:translateY(30px); transition: all 0.6s ease-in-out 0.2s;" class="about-text">
+            English to Kedjom Translator! This tool was created to help translate English sentences, words into the Kedjom language accurately. It supports dynamic suggestions, user can download kedjom translations, and will continue to improve with more vocabulary and AI-powered enhancements in the future.
+        </p>
+        <p style="font-size:1.1em; line-height:1.6; color:#1e293b; margin-top:20px; opacity:0; transform:translateY(30px); transition: all 0.6s ease-in-out 0.4s;" class="about-text">
+            Movuh Nelson Nyuwen is a proud son of Kedjom Ketinguh and has been teaching Ga'a Kedjom for over two years at the Kedjom Ketinguh Forum. He is a software engineer in the making and currently studies at Exhist University Institute, Yaoundé.
+        </p>
+    </div>
+</div>
+
+<!-- QUIZ / GAME SECTION -->
+<div class="section" id="quiz-section" style="padding:40px; background:#1e293b; color:white;">
+    <h2>Quiz Time: Test Your Kedjom Skills!</h2>
+    <p style="text-align: center; font-family: 'Arial', 'Helvetica', sans-serif; 
+          font-size: 18px; color: #ffffff; font-weight: 500; line-height: 1.6; 
+          margin: 20px 0;">
+    Translate the English sentence/word below into Kedjom. Type your answer and click Submit!
+</p>
+    <div id="quiz-card" style="background:#0f172a; padding:20px; border-radius:12px; max-width:600px; margin:auto; box-shadow:0 0 20px rgba(0,255,204,0.2); text-align:center; transition: transform 0.3s ease;">
+        <h3 id="quiz-word" style="font-size:1.5em; margin-bottom:15px;">Loading...</h3>
+        <input type="text" id="quiz-answer" placeholder="Your Kedjom answer" style="padding:10px; width:70%; border-radius:6px; border:none; outline:none; margin-bottom:15px;">
+        <br>
+        <button id="quiz-submit" style="padding:10px 20px; border:none; border-radius:6px; background:#00ffcc; color:#0f172a; font-weight:bold; cursor:pointer; transition: transform 0.2s;">Submit</button>
+        <p id="quiz-feedback" style="margin-top:15px; font-weight:bold;"></p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background: #111; color: #fff; padding: 40px 20px; text-align: center; font-family: Arial, sans-serif;">
+    <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;">
+
+        <!-- About Us -->
+        <div style="flex: 1; min-width: 250px;">
+            <h3 style="margin-bottom: 10px;">About Us</h3>
+            <p style="font-size: 14px; line-height: 1.6;">
+                Welcome to the new world of language technology, a site that focuses on English to Kedjom learning and engages in technology and research // mba-fon //Tech
+            </p>
+            <div style="margin-top: 15px;">
+                <a href="https://facebook.com/MbafonNelsonMoh" target="_blank" 
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://twitter.com/yourusername" target="_blank" 
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://linkedin.com/in/yourusername" target="_blank" 
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://instagram.com/yourusername" target="_blank" 
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/237677543244" target="_blank" 
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://t.me/yourusername" target="_blank" 
+                   style="color: #fff; margin: 0 5px; font-size: 20px; transition: transform 0.3s, color 0.3s;">
+                   <i class="fab fa-telegram"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div style="flex: 1; min-width: 150px;">
+            <h3 style="margin-bottom: 10px;">Quick Links</h3>
+            <ul style="list-style: none; padding: 0; font-size: 14px;">
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Home</a></li>
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Services</a></li>
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">About Us</a></li>
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <!-- Services -->
+        <div style="flex: 1; min-width: 150px;">
+            <h3 style="margin-bottom: 10px;">Services</h3>
+            <ul style="list-style: none; padding: 0; font-size: 14px;">
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Web Design</a></li>
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Application Development</a></li>
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">UI/UX Design</a></li>
+                <li><a href="#" style="color: #fff; text-decoration: none; transition: color 0.3s;">Network & Security</a></li>
+            </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div style="flex: 1; min-width: 250px;">
+            <h3 style="margin-bottom: 10px;">Newsletter</h3>
+            <p style="font-size: 14px;">Subscribe to our newsletter to receive latest updates and offers</p>
+            <form style="display: flex; margin-top: 10px;">
+                <input type="email" placeholder="Enter your email" required 
+                       style="flex: 1; padding: 8px; border-radius: 4px 0 0 4px; border: none;">
+                <button type="submit" style="padding: 8px 12px; background: #4a90e2; border: none; border-radius: 0 4px 4px 0; cursor: pointer; transition: transform 0.3s, background 0.3s;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <hr style="margin: 20px 0; border: 0; height: 1px; background: #555;">
+
+    <!-- Contact & Legal -->
+    <div style="font-size: 13px; line-height: 1.6;">
+        <p>
+            <a href="/terms" style="color: #fff; text-decoration: none; transition: color 0.3s;">Terms & Conditions</a> | 
+            <a href="/privacy" style="color: #fff; text-decoration: none; transition: color 0.3s;">Privacy Policy</a>
+        </p>
+        <p>
+            Email: <a href="mailto:mbafonnelson@gmail.com" style="color: #fff; transition: color 0.3s;">mbafonnelson@gmail.com</a>
+        </p>
+        <p>
+            Phone: <a href="tel:+237677543244" style="color: #fff; transition: color 0.3s;">+237677543244</a> / 
+            <a href="tel:+237651556872" style="color: #fff; transition: color 0.3s;">+237651556872</a>
+        </p>
+        <p>&copy; 2026 Mbafon. All Rights Reserved</p>
+    </div>
+
+</footer>
+<script>
+// SIDEBAR TOGGLE
+function toggleSidebar() { document.getElementById("sidebar").classList.toggle("active"); }
+
+// DOWNLOAD KEDJOM TEXT
+function downloadKedjom() {
+    const text = document.getElementById("kedjomText").innerText;
+    const blob = new Blob([text], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "kedjom_translation.txt";
+    link.click();
+}
+
+// STAR GENERATOR
+const starCount = 50;
+const starsDiv = document.getElementById('stars');
+for(let i=0;i<starCount;i++){
+    const star = document.createElement('div');
+    star.classList.add('star');
+    const size = Math.random()*3+1;
+    star.style.width = size+'px';
+    star.style.height = size+'px';
+    star.style.top = Math.random()*window.innerHeight+'px';
+    star.style.left = Math.random()*window.innerWidth+'px';
+    star.style.animationDuration = (Math.random()*10+5)+'s';
+    starsDiv.appendChild(star);
+}
+
+// AUTOCOMPLETE SUGGESTIONS
+const input = document.getElementById("english_text");
+const suggestionBox = document.getElementById("autocomplete-suggestions");
+input.addEventListener("input", async () => {
+    const query = input.value;
+    if (!query) { suggestionBox.innerHTML = ""; return; }
+    const res = await fetch(`/autocomplete?q=${encodeURIComponent(query)}`);
+    const data = await res.json();
+    suggestionBox.innerHTML = "";
+    data.suggestions.forEach(sentence => {
+        const div = document.createElement("div");
+        div.innerHTML = sentence;
+        div.style.padding = "5px";
+        div.style.cursor = "pointer";
+        div.addEventListener("click", () => { input.value = sentence; suggestionBox.innerHTML = ""; });
+        suggestionBox.appendChild(div);
+    });
+});
+
+// ABOUT US ANIMATION
+function revealOnScroll() {
+    const photo = document.querySelector('.about-photo');
+    const texts = document.querySelectorAll('.about-title, .about-text');
+    const windowHeight = window.innerHeight;
+    const photoTop = photo.getBoundingClientRect().top;
+    if(photoTop < windowHeight - 50) { photo.style.opacity = 1; photo.style.transform = 'translateX(0)'; }
+    texts.forEach(el => { const elTop = el.getBoundingClientRect().top; if(elTop < windowHeight - 50) { el.style.opacity = 1; el.style.transform = 'translateY(0)'; } });
+}
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+// QUIZ DATA
+const quizWords = {{ quiz_data | default([]) | tojson | safe }};
+let currentQuiz = 0;
+
+// Load first quiz word
+function loadQuiz() {
+    if (!quizWords || quizWords.length === 0) return;
+    const word = quizWords[currentQuiz];
+    document.getElementById("quiz-word").textContent = word.english;
+    document.getElementById("quiz-answer").value = "";
+    document.getElementById("quiz-feedback").textContent = "";
+}
+
+// Check answer
+function checkAnswer() {
+    const userAnswer = document.getElementById("quiz-answer").value.trim().toLowerCase();
+    const correctAnswer = quizWords[currentQuiz].kedjom.toLowerCase();
+    const feedback = document.getElementById("quiz-feedback");
+    if (userAnswer === correctAnswer) {
+        feedback.textContent = "✅ Correct!";
+        feedback.style.color = "lightgreen";
+    } else {
+        feedback.textContent = "❌ Wrong! Correct answer: " + quizWords[currentQuiz].kedjom;
+        feedback.style.color = "red";
+    }
+    currentQuiz = (currentQuiz + 1) % quizWords.length;
+    setTimeout(loadQuiz, 1500);
+}
+document.getElementById("quiz-submit").addEventListener("click", checkAnswer);
+window.onload = loadQuiz;
+
+function toggleHistory() {
+    let section = document.getElementById("history-section");
+
+    if (section.style.display === "none") {
+        section.style.display = "block";
+    } else {
+        section.style.display = "none";
+    }
+}
+function copyText(id){
+
+let text = document.getElementById(id).innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("Copied!");
+
+}
+
+function searchHistory(){
+
+let input = document
+.getElementById("searchHistory")
+.value
+.toLowerCase();
+
+let rows =
+document.querySelectorAll(".history-row");
+
+rows.forEach(row=>{
+
+if(row.innerText.toLowerCase().includes(input)){
+row.style.display="";
+}
+else{
+row.style.display="none";
+}
+
+});
+
+}
+
+        // Add hover animations for social icons
+        const icons = document.querySelectorAll('footer a i');
+        icons.forEach(icon => {
+            icon.parentElement.addEventListener('mouseover', () => {
+                icon.style.transform = 'scale(1.3)';
+                icon.style.color = '#4a90e2';
+            });
+            icon.parentElement.addEventListener('mouseout', () => {
+                icon.style.transform = 'scale(1)';
+                icon.style.color = '#fff';
+            });
+        });
+
+        // Hover animation for newsletter button
+        const btn = document.querySelector('footer button');
+        btn.addEventListener('mouseover', () => {
+            btn.style.transform = 'scale(1.05)';
+            btn.style.background = '#357ABD';
+        });
+        btn.addEventListener('mouseout', () => {
+            btn.style.transform = 'scale(1)';
+            btn.style.background = '#4a90e2';
+        });
+
+const message = "Welcome to Mba-fonNelson's Translation System";
+const container = document.getElementById("welcome-message");
+
+// Split message into letters
+message.split("").forEach((char, index) => {
+    const span = document.createElement("span");
+    span.textContent = char;
+    span.className = "letter";
+    span.style.animationDelay = `${index * 0.1}s`; // letters follow each other
+    container.appendChild(span);
+});
+
+function logoutUser() {
+    window.location.href = "/logout";
+}
+
+function toggleSidebar(){
+
+let sidebar = document.getElementById("sidebar");
+let overlay = document.getElementById("overlay");
+
+sidebar.classList.toggle("active");
+overlay.classList.toggle("active");
+
+}
+</script>
+
+</body>
+</html>

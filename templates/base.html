@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>English → Kedjom Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            margin:0; padding:0; font-family: Arial, sans-serif; background:#f4f6f9;
+        }
+        nav {
+            background:#2c3e50; color:white; padding:10px 20px; display:flex; justify-content:space-between; align-items:center;
+        }
+        nav a {
+            color:white; margin-left:15px; text-decoration:none; font-weight:bold;
+        }
+        nav a:hover { color:#4a90e2; }
+        footer { background:#2c3e50; color:white; text-align:center; padding:15px; margin-top:20px; }
+        .container { padding:20px; }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('chat_page') }}">Chat</a>
+        <a href="{{ url_for('feedback_page') }}">Feedback</a>
+        <a href="{{ url_for('notifications_page') }}">Notifications</a>
+        <a href="{{ url_for('index') }}">Quiz</a>
+    </div>
+    <div>
+        {% if session.get('user_id') %}
+            <span>{{ session.get('username') }}</span>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+
+
+</body>
+</html>
